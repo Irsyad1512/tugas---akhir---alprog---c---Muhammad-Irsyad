@@ -40,5 +40,5 @@ Array of struct `Aktivitas` berkapasitas 100 data dengan atribut: id, namaAktivi
 
 ## 7. Rencana sorting dan searching
 
-- **Sorting:** selection sort berdasarkan selisih (aktual dikurangi rencana) dari terbesar, agar "pencuri waktu" terbesar tampil paling atas. Dipilih karena data sedikit dan algoritmanya mudah dijelaskan.
+- **Sorting:** selection sort berdasarkan selisih (durasiSebenarnya dikurangi durasiRencana) dari terbesar, agar "pencuri waktu" terbesar tampil paling atas. Dipilih karena data sedikit dan algoritmanya mudah dijelaskan.
 - **Searching:** linear search berdasarkan nama aktivitas, untuk melihat riwayat kebocoran satu aktivitas. saya memilih linear search karena data tidak perlu diurutkan terlebih dahulu.
