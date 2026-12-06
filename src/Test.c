@@ -1,305 +1,170 @@
 #include <stdio.h>
 #include <string.h>
-#include <ctype.h>
 
-#define MAX_DATA 100
-
-struct Aktivitas {
-    int id;
+typedef struct
+{
     char namaAktivitas[50];
-    char tanggal[20];
     int kategori;
+    int jamMulai;
+    char tanggal[20];
     int durasiRencana;
     int durasiSebenarnya;
-    int jamMulai;
-};
-
-int isDurasiValid(int durasi) {
-    if (durasi < 0 || durasi > 1440) {
-        printf("Error: Durasi harus antara 0 hingga 1440 menit!\n");
-        return 0;
-    }
-    return 1;
-}
-
-int isJamValid(int jam) {
-    if (jam < 0 || jam > 23) {
-        printf("Error: Jam tidak valid (harus 0 - 23)!\n");
-        return 0;
-    }
-    return 1;
-}
-
-int isKapasitasPenuh(int jumlahData) {
-    if (jumlahData >= MAX_DATA) {
-        printf("Error: Kapasitas penuh! Maksimal %d data.\n", MAX_DATA);
-        return 1;
-    }
-    return 0;
-}
-
-int isDataKosong(int jumlahData) {
-    if (jumlahData == 0) {
-        printf("Info: Data masih kosong! Silakan tambah aktivitas dulu.\n");
-        return 1;
-    }
-    return 0;
-}
-
-void keHurufKecil(char tujuan[], const char asal[]) {
-    int i = 0;
-    while (asal[i] != '\0') {
-        tujuan[i] = tolower((unsigned char)asal[i]);
-        i++;
-    }
-    tujuan[i] = '\0';
-}
-
-int hitungSelisih(int durasiSebenarnya, int durasiRencana) {
-    return durasiSebenarnya - durasiRencana;
-}
-
-int tampilkanMenu() {
+    int id;
+} variableAktivitas;
+        
+int tampilkanMenu(){
     int pilihan;
-    do {
-        printf("\n=========================================\n");
-        printf("   APLIKASI DETEKSI KEBOCORAN WAKTU HP   \n");
-        printf("=========================================\n");
-        printf("1. Tambah Aktivitas\n");
-        printf("2. Tampilkan Semua Aktivitas\n");
-        printf("3. Urutkan Durasi Bocor (Terbanyak)\n");
-        printf("4. Hitung Rekap & Status Harian\n");
-        printf("5. Cari Aktivitas\n");
-        printf("0. Keluar\n");
-        printf("-----------------------------------------\n");
-        printf("Pilih menu (0-5): ");
-        scanf("%d", &pilihan);
-
-        if (pilihan < 0 || pilihan > 5) {
-            printf("Error: Pilihan tidak ada di menu! Silakan ulangi.\n");
-        }
-    } while (pilihan < 0 || pilihan > 5);
-
+    int c;
+    printf("\n======================================================\n");
+    printf("                    SILAHKAN PILIH                     \n ");
+    printf("=======================================================\n");
+    printf(" 1. Tambah Aktivitas\n");
+    printf(" 2. Tampilkan Semua Aktivitas\n");  
+    printf(" 3. Urutkan Durasi Bocor\n");
+    printf(" 4. Hitung Rekap Aktivitas & Status Harian\n");
+    printf(" 5. Cari Aktivitas\n");
+    printf(" 0. Keluar\n");
+    printf("masukan pilihan mu :");
+    scanf("%d",&pilihan);
+    while ((c = getchar()) != '\n' && c != EOF);
+  
     return pilihan;
 }
 
-void tambahAktivitas(struct Aktivitas data[], int *jumlahData) {
-    int idx;
-    if (isKapasitasPenuh(*jumlahData)) {
-        return;
-    }
+int muatDatacontoh (variableAktivitas daftar[]){
+    daftar[0].id = 1;
+    strcpy(daftar[0].namaAktivitas,"nonton Youtube");
+    daftar[0].kategori = 1;
+    daftar[0].jamMulai = 20;
+    strcpy(daftar[0].tanggal,"12-10-2026");
+    daftar[0].durasiRencana = 30;
+    daftar[0].durasiSebenarnya = 150;
 
-    idx = *jumlahData;
-    data[idx].id = idx + 1;
+    daftar[1].id = 2;
+    strcpy(daftar[1].namaAktivitas,"nonton instagram");
+    daftar[1].kategori = 3;
+    daftar[1].jamMulai = 12;
+    strcpy(daftar[1].tanggal,"13-11-2026");
+    daftar[1].durasiRencana = 120;
+    daftar[1].durasiSebenarnya = 80;
 
-    printf("\n=== TAMBAH AKTIVITAS BARU ===\n");
-    printf("Nama Aktivitas (misal: scroll tiktok) : ");
-    scanf(" %[^\n]", data[idx].namaAktivitas);
+    daftar[2].id = 3;
+    strcpy(daftar[2].namaAktivitas,"main game");
+    daftar[2].kategori = 3;
+    daftar[2].jamMulai = 11;
+    strcpy(daftar[2].tanggal,"7-12-2026");
+    daftar[2].durasiRencana = 25;
+    daftar[2].durasiSebenarnya = 50;
 
-    printf("Tanggal (DD-MM-YYYY, misal: 02-12-2026) : ");
-    scanf(" %[^\n]", data[idx].tanggal);
+    daftar[3].id = 4;
+    strcpy(daftar[3].namaAktivitas,"buka shope");
+    daftar[3].kategori = 2;
+    daftar[3].jamMulai = 10;
+    strcpy(daftar[3].tanggal,"9-1-2026");
+    daftar[3].durasiRencana = 30;
+    daftar[3].durasiSebenarnya = 150;
 
-    do {
-        printf("Kategori (1. Produktivitas, 2. Hiburan, 3. Refreshing): ");
-        scanf("%d", &data[idx].kategori);
-        if (data[idx].kategori < 1 || data[idx].kategori > 3) {
-            printf("Error: Kategori salah! Pilih 1, 2, atau 3.\n");
-        }
-    } while (data[idx].kategori < 1 || data[idx].kategori > 3);
+    daftar[4].id = 5;
+    strcpy(daftar[4].namaAktivitas,"edit capcut");
+    daftar[4].kategori = 3;
+    daftar[4].jamMulai = 01;
+    strcpy(daftar[4].tanggal,"30-6-2026");
+    daftar[4].durasiRencana = 80;
+    daftar[4].durasiSebenarnya = 50;
 
-    do {
-        printf("Jam Mulai (0-23): ");
-        scanf("%d", &data[idx].jamMulai);
-    } while (!isJamValid(data[idx].jamMulai));
+        return 5;
 
-    do {
-        printf("Durasi Rencana (menit, 0-1440): ");
-        scanf("%d", &data[idx].durasiRencana);
-    } while (!isDurasiValid(data[idx].durasiRencana));
 
-    do {
-        printf("Durasi Sebenarnya (menit, 0-1440): ");
-        scanf("%d", &data[idx].durasiSebenarnya);
-    } while (!isDurasiValid(data[idx].durasiSebenarnya));
 
-    (*jumlahData)++;
-    printf("Sukses! Aktivitas ke-%d berhasil disimpan.\n", *jumlahData);
 }
 
-void tampilkanSemua(struct Aktivitas data[], int jumlahData) {
-    int i, bocor;
-    char *namaKategori;
+variableAktivitas inputAktivitas(int idBaru){
+variableAktivitas data;
+    
+    int c;
+    data.id = idBaru;
+        printf("Nama aktivitas(contoh : scroll Tiktok) :");
+        fgets(data.namaAktivitas, sizeof(data.namaAktivitas),stdin);
+        data.namaAktivitas[strcspn(data.namaAktivitas, "\n")] = '\0';
 
-    if (isDataKosong(jumlahData)) {
-        return;
-    }
+        printf("Kategori :\n1.Refreshing\n2.Produktivitas\n3.Hiburan\nPilih angka 1-3: ");
+        scanf("%d",& data.kategori);
 
-    printf("\n=== DAFTAR SEMUA AKTIVITAS ===\n");
-    for (i = 0; i < jumlahData; i++) {
-        bocor = hitungSelisih(data[i].durasiSebenarnya, data[i].durasiRencana);
+        printf("Waktu Mulai (0-23) :");
+        scanf("%d",& data.jamMulai);
 
-        if (data[i].kategori == 1) namaKategori = "Produktivitas";
-        else if (data[i].kategori == 2) namaKategori = "Hiburan";
-        else namaKategori = "Refreshing";
+        printf("Tanggal (DD-MM-YYY) :");
+        scanf("%19s", data.tanggal);
 
-        printf("[%d] Tgl: %s | Jam: %02d.00 | %s (%s)\n",
-               data[i].id, data[i].tanggal, data[i].jamMulai,
-               data[i].namaAktivitas, namaKategori);
+        printf("Durasi rencana :");
+        scanf("%d",& data.durasiRencana);
 
-        if (bocor > 0) {
-            printf("    -> Rencana: %d mnt | Aktual: %d mnt | BOCOR: +%d menit!\n",
-                   data[i].durasiRencana, data[i].durasiSebenarnya, bocor);
-        } else {
-            printf("    -> Rencana: %d mnt | Aktual: %d mnt | AMAN (Tidak bocor)\n",
-                   data[i].durasiRencana, data[i].durasiSebenarnya);
-        }
-    }
+        printf("Durasi aktual :");
+        scanf("%d",& data.durasiSebenarnya);
+
+         while ((c = getchar()) != '\n' && c != EOF); 
+    return data;
 }
 
-void urutkanDurasi(struct Aktivitas data[], int jumlahData) {
-    int i, j, bocorKiri, bocorKanan;
-    struct Aktivitas temp;
 
-    if (isDataKosong(jumlahData)) {
-        return;
+int hitungSelisih (variableAktivitas data){
+    return data.durasiSebenarnya - data.durasiRencana;
+}
+
+void tampilkanSemua (variableAktivitas daftar[], int jumlah){
+    if(jumlah == 0){
+        printf("belum ada data\n");
     }
+        for(int i = 0; i < jumlah; i++){
+            printf("data ke: %d\n",daftar[i].id);
+            printf("aktivitas : %s\n",daftar[i].namaAktivitas);
+            printf("selisih kebocoran : %d\n",hitungSelisih(daftar[i]));
+        }   
+}
 
-    for (i = 0; i < jumlahData - 1; i++) {
-        for (j = 0; j < jumlahData - i - 1; j++) {
-            bocorKiri = hitungSelisih(data[j].durasiSebenarnya, data[j].durasiRencana);
-            bocorKanan = hitungSelisih(data[j + 1].durasiSebenarnya, data[j + 1].durasiRencana);
-
-            if (bocorKiri < bocorKanan) {
-                temp = data[j];
-                data[j] = data[j + 1];
-                data[j + 1] = temp;
+void urutkanSelisih(variableAktivitas daftar[], int jumlah, int dataTerbesar){
+        for(int i = 0;  i<= jumlah -2; i++ ){
+            dataTerbesar = i;
+            for(int j = i+1; j <= i-1; j++){
+                if(hitungSelisih(daftar[j]) > hitungSelisih(daftar[dataTerbesar])){
+                    dataTerbesar = j;
+                    printf("data terbesar :",dataTerbesar)
+                }
             }
         }
-    }
-
-    printf("\nData berhasil diurutkan dari kebocoran waktu TERBANYAK!\n");
-    tampilkanSemua(data, jumlahData);
 }
 
-void hitungRekap(struct Aktivitas data[], int jumlahData) {
-    int i, bocor;
-    int totalProduktivitas = 0, totalHiburan = 0, totalRefreshing = 0;
-    char cariTanggal[20];
-    int totalBocorHarian = 0;
-    int adaDataTanggal = 0;
-
-    if (isDataKosong(jumlahData)) {
-        return;
-    }
-
-    for (i = 0; i < jumlahData; i++) {
-        if (data[i].kategori == 1) {
-            totalProduktivitas += data[i].durasiSebenarnya;
-        } else if (data[i].kategori == 2) {
-            totalHiburan += data[i].durasiSebenarnya;
-        } else if (data[i].kategori == 3) {
-            totalRefreshing += data[i].durasiSebenarnya;
-        }
-    }
-
-    printf("\n=== REKAP TOTAL PENGGUNAAN HP PER KATEGORI ===\n");
-    printf("1. Produktivitas : %d menit\n", totalProduktivitas);
-    printf("2. Hiburan       : %d menit\n", totalHiburan);
-    printf("3. Refreshing    : %d menit\n", totalRefreshing);
-
-    printf("\nMasukkan Tanggal untuk cek Status Harian (DD-MM-YYYY): ");
-    scanf(" %[^\n]", cariTanggal);
-
-    for (i = 0; i < jumlahData; i++) {
-        if (strcmp(data[i].tanggal, cariTanggal) == 0) {
-            adaDataTanggal = 1;
-            bocor = hitungSelisih(data[i].durasiSebenarnya, data[i].durasiRencana);
-            if (bocor > 0) {
-                totalBocorHarian += bocor;
-            }
-        }
-    }
-
-    printf("\n=== STATUS HARIAN (%s) ===\n", cariTanggal);
-    if (!adaDataTanggal) {
-        printf("Tidak ada catatan aktivitas pada tanggal %s.\n", cariTanggal);
-    } else {
-        printf("Total Kebocoran Waktu: %d menit\n", totalBocorHarian);
-        if (totalBocorHarian == 0) {
-            printf("Status: SANGAT DISIPLIN (Tidak ada waktu terbuang)\n");
-        } else if (totalBocorHarian <= 60) {
-            printf("Status: WASPADA (Bocor ringan <= 1 jam)\n");
-        } else {
-            printf("Status: KRITIS / KEBOCORAN PARAH (> 1 jam!)\n");
-        }
-    }
-}
-
-void mencariAktivitas(struct Aktivitas data[], int jumlahData) {
-    int i, bocor;
-    char keyword[50];
-    char keywordKecil[50];
-    char namaKecil[50];
-    int ditemukan = 0;
-
-    if (isDataKosong(jumlahData)) {
-        return;
-    }
-
-    printf("\nMasukkan Nama Aktivitas atau Tanggal (DD-MM-YYYY) yang dicari: ");
-    scanf(" %[^\n]", keyword);
-
-    keHurufKecil(keywordKecil, keyword);
-
-    printf("\n=== HASIL PENCARIAN ===\n");
-    for (i = 0; i < jumlahData; i++) {
-        keHurufKecil(namaKecil, data[i].namaAktivitas);
-
-        if (strstr(namaKecil, keywordKecil) != NULL ||
-            strstr(data[i].tanggal, keywordKecil) != NULL) {
-
-            bocor = hitungSelisih(data[i].durasiSebenarnya, data[i].durasiRencana);
-            printf("[%d] Tgl: %s | Jam: %02d.00 | %s | Bocor: %d menit\n",
-                   data[i].id, data[i].tanggal, data[i].jamMulai,
-                   data[i].namaAktivitas, (bocor > 0 ? bocor : 0));
-            ditemukan = 1;
-        }
-    }
-
-    if (!ditemukan) {
-        printf("Data dengan kata kunci '%s' tidak ditemukan.\n", keyword);
-    }
-}
-
-int main() {
-    struct Aktivitas data[MAX_DATA];
+int main(){
+    variableAktivitas  daftarAktivitas[100];
     int jumlahData = 0;
+    int idBerikutnya =1;
     int pilihan;
+    jumlahData = muatDatacontoh(daftarAktivitas);
+    idBerikutnya = jumlahData +1;
 
-    do {
-        pilihan = tampilkanMenu();
+        do{
+            pilihan = tampilkanMenu();
 
-        switch (pilihan) {
-            case 1:
-                tambahAktivitas(data, &jumlahData);
-                break;
-            case 2:
-                tampilkanSemua(data, jumlahData);
-                break;
-            case 3:
-                urutkanDurasi(data, jumlahData);
-                break;
-            case 4:
-                hitungRekap(data, jumlahData);
-                break;
-            case 5:
-                mencariAktivitas(data, jumlahData);
-                break;
-            case 0:
-                printf("\nTerima kasih! Tetap bijak menggunakan waktu.\n");
-                break;
-        }
-    } while (pilihan != 0);
+             if(pilihan ==1 ){
+                 if(jumlahData<100){
+                    daftarAktivitas [jumlahData] = inputAktivitas(idBerikutnya);
+                    jumlahData++;
+                    idBerikutnya++;
+                }else{
+                 printf("kapasitas data penuh\n");
+                }
+             }else if(pilihan == 0){
+                printf("program selesai.\n");
+                     }else if (pilihan ==2){
+                        tampilkanSemua(daftarAktivitas, jumlahData);
+             }else if (pilihan == 3){
+                urutkanSelisih(daftarAktivitas,jumlahData);
+             }else {
+                printf("pilihan tidak valid\n");
+             }
+        }while(pilihan != 0);
 
     return 0;
 }
+
+
