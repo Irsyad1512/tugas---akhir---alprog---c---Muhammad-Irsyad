@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 typedef struct
 {
@@ -25,7 +26,9 @@ int tampilkanMenu(){
     printf(" 5. Cari Aktivitas\n");
     printf(" 0. Keluar\n");
     printf("masukan pilihan mu :");
-    scanf("%d",&pilihan);
+        if(scanf("%d",&pilihan)!=1){
+            pilihan = -1;
+        }
     while ((c = getchar()) != '\n' && c != EOF);
   
     return pilihan;
@@ -83,6 +86,7 @@ variableAktivitas data;
     
     int c;
     data.id = idBaru;
+    
         printf("Nama aktivitas(contoh : scroll Tiktok) :");
         fgets(data.namaAktivitas, sizeof(data.namaAktivitas),stdin);
         data.namaAktivitas[strcspn(data.namaAktivitas, "\n")] = '\0';
@@ -151,16 +155,43 @@ void hitungRekap(variableAktivitas daftar[] , int jumlah){
         totalBocor += hitungSelisih(daftar[i]);
      }
         printf("Rencana Kamu:%d\ndurasi sebenarnya:%d\ntotal bocor:%d",totalRencana,totalAktual,totalBocor);
+    }
+
+void hurufKecil(char teks[]){
+    for(int i = 0; teks[i] != '\0'; i++){
+        teks[i] = tolower(teks[i]);
+    }
+}
      
-void cariAktivitas(variableAktivitas daftar[], int jumlah){
-    char keyword [50];
-    int diTemukan = 0;
+void cariAktivitas(variableAktivitas daftar[], int jumlah) {
+    if (jumlah == 0) {
+        printf("Belum ada data.\n");
+        return;
+    }
 
+    char kataKunci[50];
+    printf("masukan aktivitas yang mau kamu cari (nonton Youtube) :");
+    fgets(kataKunci, sizeof(kataKunci), stdin);
+    kataKunci[strcspn(kataKunci, "\n")] = '\0';
+    hurufKecil(kataKunci);
+
+    int ditemukan = 0;
+    for (int i = 0; i < jumlah; i++) {
+        char namaKecil[50];
+            strcpy(namaKecil, daftar[i].namaAktivitas);
+            hurufKecil(namaKecil);
+
+        if (strstr(namaKecil, kataKunci) != NULL) {
+            printf("Ditemukan [ID: %d]: %s (Selisih bocor: %d menit)\n", 
+                   daftar[i].id, daftar[i].namaAktivitas, hitungSelisih(daftar[i]));
+            ditemukan = 1;
+        }
+    }
+
+    if (!ditemukan) {
+        printf("Aktivitas tidak ditemukan.\n");
+    }
 }
-
-
-}
-
 int main(){
     variableAktivitas  daftarAktivitas[100];
     int jumlahData = 0;
@@ -168,6 +199,8 @@ int main(){
     int pilihan;
     jumlahData = muatDatacontoh(daftarAktivitas);
     idBerikutnya = jumlahData +1;
+    
+    
 
         do{
             pilihan = tampilkanMenu();
@@ -190,13 +223,11 @@ int main(){
              }else if(pilihan == 4) {
                 hitungRekap(daftarAktivitas,jumlahData);
              }else if(pilihan == 5){
-                printf("pilihan tidak valid");
+                cariAktivitas(daftarAktivitas, jumlahData);
              }else{
-                printf("pilihan tidak valid"); 
+                printf("pilihan tidak valid\n"); 
              }
         }while(pilihan != 0);
 
     return 0;
 }
-
-
