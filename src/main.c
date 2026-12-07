@@ -16,9 +16,9 @@ typedef struct
 int tampilkanMenu(){
     int pilihan;
     int c;
-    printf("\n======================================================\n");
-    printf("                    SILAHKAN PILIH                     \n ");
-    printf("=======================================================\n");
+    printf("=========================================================\n");
+    printf("                    SILAHKAN PILIH                      \n ");
+    printf("=========================================================\n");
     printf(" 1. Tambah Aktivitas\n");
     printf(" 2. Tampilkan Semua Aktivitas\n");  
     printf(" 3. Urutkan Durasi Bocor\n");
@@ -98,19 +98,34 @@ variableAktivitas data;
             }
         }while(data.kategori < 1 || data.kategori > 3);
 
+    do{
         printf("Waktu Mulai (0-23) :");
         scanf("%d",& data.jamMulai);
+            if(data.jamMulai < 0 || data.jamMulai > 23){
+                printf("Waktu tidak valid\n");
+            }
+    }while(data.jamMulai < 0 || data.jamMulai > 23);
 
         printf("Tanggal (DD-MM-YYY) :");
         scanf("%19s", data.tanggal);
-
+    
+    do{
         printf("Durasi rencana :");
         scanf("%d",& data.durasiRencana);
+            if(data.durasiRencana < 1 ||data.durasiRencana > 1440){
+                printf("waktu tidak valid\n");
+            }
+    }while(data.durasiRencana < 1 ||data.durasiRencana > 1440);
 
+    do{
         printf("Durasi aktual :");
         scanf("%d",& data.durasiSebenarnya);
+            if(data.durasiSebenarnya < 1 || data.durasiSebenarnya > 1440){
+                printf("waktu tidak valid\n");
+            }
+        }while(data.durasiSebenarnya < 1 || data.durasiSebenarnya > 1440);
 
-         while ((c = getchar()) != '\n' && c != EOF); 
+    while ((c = getchar()) != '\n' && c != EOF); 
     return data;
 }
 
