@@ -208,7 +208,7 @@ void cariAktivitas(variableAktivitas daftar[], int jumlah) {
             hurufKecil(namaKecil);
 
         if (strstr(namaKecil, kataKunci) != NULL) {
-            printf("Ditemukan [ID: %d]: %s (Selisih bocor: %d menit)\n", 
+            printf("Ditemukan [ID: %d]: %s\n(Selisih bocor: %d menit)\n", 
                    daftar[i].id, daftar[i].namaAktivitas, hitungSelisih(daftar[i]));
             ditemukan = 1;
         }
