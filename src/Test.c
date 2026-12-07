@@ -154,9 +154,16 @@ void hitungRekap(variableAktivitas daftar[] , int jumlah){
         totalAktual += daftar[i].durasiSebenarnya;
         totalBocor += hitungSelisih(daftar[i]);
      }
-        printf("Rencana Kamu:%d\ndurasi sebenarnya:%d\ntotal bocor:%d",totalRencana,totalAktual,totalBocor);
+        printf("Rencana Kamu:%d\ndurasi sebenarnya:%d\ntotal bocor:%d\n",totalRencana,totalAktual,totalBocor);
+    
+        if(totalBocor <= 60){
+            printf("Status : aman\n");
+        }else if(totalBocor <= 180){
+            printf("waspada kesehatan");
+        }else{
+            printf("Bocor parah, berbahaya bagi kesehatan");
+        }
     }
-
 void hurufKecil(char teks[]){
     for(int i = 0; teks[i] != '\0'; i++){
         teks[i] = tolower(teks[i]);
