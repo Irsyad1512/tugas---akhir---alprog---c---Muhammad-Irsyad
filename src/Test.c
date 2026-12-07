@@ -90,9 +90,13 @@ variableAktivitas data;
         printf("Nama aktivitas(contoh : scroll Tiktok) :");
         fgets(data.namaAktivitas, sizeof(data.namaAktivitas),stdin);
         data.namaAktivitas[strcspn(data.namaAktivitas, "\n")] = '\0';
-
+    do {
         printf("Kategori :\n1.Refreshing\n2.Produktivitas\n3.Hiburan\nPilih angka 1-3: ");
         scanf("%d",& data.kategori);
+            if(data.kategori < 1 || data.kategori > 3){
+                printf("Pilihan Tidak Valid\n");
+            }
+        }while(data.kategori < 1 || data.kategori > 3);
 
         printf("Waktu Mulai (0-23) :");
         scanf("%d",& data.jamMulai);
@@ -159,9 +163,9 @@ void hitungRekap(variableAktivitas daftar[] , int jumlah){
         if(totalBocor <= 60){
             printf("Status : aman\n");
         }else if(totalBocor <= 180){
-            printf("waspada kesehatan");
+            printf("waspada kesehatan\n");
         }else{
-            printf("Bocor parah, berbahaya bagi kesehatan");
+            printf("Bocor parah, lebih dari acuan 3 jam\n");
         }
     }
 void hurufKecil(char teks[]){
