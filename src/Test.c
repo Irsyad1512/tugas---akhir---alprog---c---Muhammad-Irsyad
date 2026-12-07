@@ -122,16 +122,43 @@ void tampilkanSemua (variableAktivitas daftar[], int jumlah){
         }   
 }
 
-void urutkanSelisih(variableAktivitas daftar[], int jumlah, int dataTerbesar){
+void urutkanSelisih(variableAktivitas daftar[], int jumlah){
+    int dataTerbesar;
         for(int i = 0;  i<= jumlah -2; i++ ){
             dataTerbesar = i;
-            for(int j = i+1; j <= i-1; j++){
+            for(int j = i+1; j <= jumlah -1; j++){
                 if(hitungSelisih(daftar[j]) > hitungSelisih(daftar[dataTerbesar])){
                     dataTerbesar = j;
-                    printf("data terbesar :",dataTerbesar)
+
                 }
             }
+            variableAktivitas temp;
+                temp = daftar[i];
+                daftar[i] = daftar[dataTerbesar];
+                daftar[dataTerbesar] = temp;
+
         }
+}
+
+void hitungRekap(variableAktivitas daftar[] , int jumlah){
+    int totalRencana = 0;
+    int totalAktual = 0;
+    int totalBocor = 0;
+     for (int i = 0; i < jumlah; i++)
+     {
+        totalRencana += daftar[i].durasiRencana;
+        totalAktual += daftar[i].durasiSebenarnya;
+        totalBocor += hitungSelisih(daftar[i]);
+     }
+        printf("Rencana Kamu:%d\ndurasi sebenarnya:%d\ntotal bocor:%d",totalRencana,totalAktual,totalBocor);
+     
+void cariAktivitas(variableAktivitas daftar[], int jumlah){
+    char keyword [50];
+    int diTemukan = 0;
+
+}
+
+
 }
 
 int main(){
@@ -159,8 +186,13 @@ int main(){
                         tampilkanSemua(daftarAktivitas, jumlahData);
              }else if (pilihan == 3){
                 urutkanSelisih(daftarAktivitas,jumlahData);
-             }else {
-                printf("pilihan tidak valid\n");
+                tampilkanSemua(daftarAktivitas,jumlahData);
+             }else if(pilihan == 4) {
+                hitungRekap(daftarAktivitas,jumlahData);
+             }else if(pilihan == 5){
+                printf("pilihan tidak valid");
+             }else{
+                printf("pilihan tidak valid"); 
              }
         }while(pilihan != 0);
 
