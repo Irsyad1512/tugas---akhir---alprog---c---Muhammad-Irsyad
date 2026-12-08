@@ -22,3 +22,6 @@ saya membuat usulan masalah dan rancangan
 **4 desember 2026**
 - membuat function tamba aktivitas
 
+saya memperbarui dengan menambakan cctype yang berfungsi memvalidasi data di searching yang berguna yang dimana pengguna jika menginput data huruf besar atau kecil sistem masi bisa terbaca
+
+aku menambhakn saat opengguna memasukan angka pada nama aktivitas 

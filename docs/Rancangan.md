@@ -3,116 +3,154 @@
 ## 1. Rancangan struct
 
 ```c
-struct tambahAktivitas {
-    int id;
+typedef struct
+{
     char namaAktivitas[50];
+    int kategori;
+    int jamMulai;
     char tanggal[20];
-    int  kategori;
     int durasiRencana;
     int durasiSebenarnya;
-    int jamMulai;
-};
+    int id;
+} variableAktivitas;
 ```
 
-| atribut          | Tipe | Keterangan                                                                                     |
-| ---------------- | ---- | ---------------------------------------------------------------------------------------------- |
-| id               | int  | agar tiap catatan mempunyai identitas tetap                                                    |
-| namaAktivitas    | char | pengguna menginput aktivitasnya menggunakan HP ("scroll tiktok, nonton youtube");              |
-| tanggal          | char | pengguna memasukan keterangan tanggal menggunakan HP ("DD - MM - YYYY")                        |
-| kategori         | int  | pengguna memberi tahu kepentingan penggunaan HP ("1. Produktivitas, 2. Hiburan,3. Refreshing") |
-| jamMulai         | int  | pengguna memasukkan waktu memulai bermain hp ("dalam 24 jam/ misal = 22 untuk jam 22.00")      |
-| durasiRencana    | int  | pengguna merencanakan batas waktu penggunaan HP ("Target : 30 menit")                          |
-| durasiSebenarnya | int  | pengguna memasukan waktu setelah menggunakan HP("durasiAktual : 150 menit")                    |
+| Atribut | Tipe | Keterangan |
+|---|---|---|
+| id | int | Agar tiap catatan mempunyai identitas tetap. Dibuat otomatis oleh program |
+| namaAktivitas | char[50] | Pengguna menginput aktivitas yang dilakukan di HP, misalnya "scroll tiktok" atau "nonton youtube" |
+| tanggal | char[20] | Pengguna memasukkan tanggal kejadian, format DD-MM-YYYY |
+| kategori | int | Pengguna memilih kategori penggunaan HP: 1 = Refreshing, 2 = Produktivitas, 3 = Hiburan |
+| jamMulai | int | Pengguna memasukkan jam mulai dalam format 24 jam (0-23), misalnya 22 untuk pukul 22.00 |
+| durasiRencana | int | Target durasi penggunaan HP dalam menit, misalnya 30 |
+| durasiSebenarnya | int | Durasi nyata penggunaan HP dalam menit, misalnya 150 |
 
-untuk selisihBocor saya tidak memasukan ke struct karena saya akan membuat suatu fungsi(function) yang dimana selisih waktu bocor di dapatkan dari :
-selisihBocor = durasiSebenarnya - durasiRencana.
+Data disimpan dalam array of struct `variableAktivitas daftarAktivitas[100]` di dalam `main`, dengan kapasitas 100 data. Array diletakkan di dalam `main` supaya tidak dapat diubah tanpa sengaja oleh fungsi yang tidak diberi array itu.
 
-untuk status harian tidak di simpan di struct karena status harian adalah dari perhitungan selisihBocor dari aktivitas dalam satu hari bukan aktivitas keseluruhan pengguna maka dari itu saya tidak memasukan kedalam struct dan akan menggunakan kondisional.
+**Selisih bocor tidak disimpan di struct.** Selisih adalah hasil hitungan dari dua atribut lain, sehingga dihitung oleh fungsi `hitungSelisih`:
 
-lalu saya akan membuat 8 function yang terdiri dari
+```
+selisihBocor = durasiSebenarnya - durasiRencana
+```
+
+Selisih negatif dibiarkan, artinya aktivitas selesai lebih cepat dari rencana (hemat waktu).
+
+**Status tidak disimpan di struct.** Status adalah hasil olahan dari total selisih, bukan milik satu aktivitas, sehingga ditentukan di fungsi `hitungRekap` dengan percabangan. Karena waktu terbatas, rekap dihitung dari seluruh data (status keseluruhan), bukan per hari.
+
+Batas status berdasarkan total bocor:
+
+| Total bocor | Status |
+|---|---|
+| 60 menit atau kurang | Aman |
+| 61 sampai 180 menit | Waspada |
+| Lebih dari 180 menit | Bocor parah |
+
+Batas atas 180 menit mengacu pada acuan screen time rekreasi maksimal 3 jam per hari dari pedoman gerak 24 jam Kanada untuk orang dewasa. Angka 60 menit adalah pilihan saya sendiri.
 
 ## 2. Daftar fungsi
 
-| No  | Fungsi           | Tugas                                                                                                                                                                                                                                                                                                                                               |
-| --- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Tampilan menu    | saya akan membuat function ini untuk membuat kondisional yang dimana pengguna hanya memilih satu menu dan jika pilihan tidak ada di menu makan akan dilakukan perulangan lagi                                                                                                                                                                       |
-| 2   | tambah aktivitas | Fungsi ini mengecek kapasitas array terlebih dahulu. Jika sudah penuh, program menampilkan pesan dan tidak menyimpan data. Jika masih ada tempat, pengguna mengisi nama aktivitas, tanggal, kategori, jam mulai, durasi rencana, dan durasi sebenarnya, lalu data diperiksa oleh fungsi validasi sebelum disimpan. ID dibuat otomatis oleh program. |
-| 3   | tampilkan semua  | berfungsi untuk menampilkan semua data agar pengguna bisa melihat berapa banyak waktu yang bocor saat menggunakan HP                                                                                                                                                                                                                                |
-| 4   | urutkan durasi   | rencana saya membuat function ini menggunakan sorting untuk mengurutkan kapan waktu yang paling banyak terbuang                                                                                                                                                                                                                                     |
-| 5   | hitung rekap     | saya membuat function ini agar saya bisa melihat berapa banyak total setiap kategori dan status saya dalam satu hari                                                                                                                                                                                                                                |
-| 6   | hitung selisih   | saya membuat function ini yang berfungsi untuk menghitung kebocoran waktu yang di dapatkan dari durasi sebenarnya di kurangi durasi rencana                                                                                                                                                                                                         |
-| 7   | validasi         | saya membuat function ini agar mencegah program memproses input yang salah                                                                                                                                                                                                                                                                          |
-| 8   | mencariAktivitas | saya membuat function ini untuk pengguna bisa tahu aktivitas dia dengan hanya mencari misalkan dia mencari ("youtube") maka akan terlhat history dia menggunakan youtube                                                                                                                                                                            |
-| 9   | ukuranHuruf      | saya membuat fungsi ini agar komputer bisa membaca dan memproses jika terjadi perbedaan penulisan                                                                                                                                                                                                                                                   |
+Program memakai 9 fungsi buatan sendiri di luar `main`:
 
-## 3. pseudocode
+| No | Fungsi | Tugas |
+|---|---|---|
+| 1 | `tampilkanMenu` | Menampilkan menu dan membaca pilihan. Jika input bukan angka, pilihan dianggap tidak valid |
+| 2 | `muatDatacontoh` | Mengisi 5 data contoh dan mengembalikan jumlah data yang diisi |
+| 3 | `inputAktivitas` | Meminta pengguna mengisi nama, kategori, jam mulai, tanggal, durasi rencana, dan durasi sebenarnya. Kategori, jam mulai, dan durasi divalidasi dengan perulangan `do-while` sampai nilainya masuk rentang. ID diberikan dari luar. Pengecekan kapasitas array penuh dilakukan di `main` sebelum fungsi ini dipanggil |
+| 4 | `hitungSelisih` | Menghitung durasi sebenarnya dikurangi durasi rencana untuk satu aktivitas |
+| 5 | `tampilkanSemua` | Menampilkan semua data (id, nama, selisih). Jika data kosong, menampilkan "belum ada data" |
+| 6 | `urutkanSelisih` | Mengurutkan data dari selisih terbesar ke terkecil dengan selection sort, sehingga "pencuri waktu" terbesar tampil paling atas |
+| 7 | `hitungRekap` | Menghitung total rencana, total sebenarnya, dan total bocor, lalu menentukan status Aman, Waspada, atau Bocor parah |
+| 8 | `hurufKecil` | Mengubah teks menjadi huruf kecil agar pencarian tidak membedakan huruf besar dan kecil |
+| 9 | `cariAktivitas` | Mencari aktivitas berdasarkan kata kunci dengan linear search, lalu menampilkan semua yang cocok beserta selisihnya |
 
-### 3.1 MENU UTAMA
+## 3. Pseudocode
 
+### 3.1 Menu utama
+
+```
 MULAI
-Jumlah data = 0
-id berikutnya = 1
-PANGGIL MUAT DATA //FUNCTION
-ULANGI
-
-PANGGIL TampilanMenu
-BACA PILIHAN
-
-JIKA PILIHAN = 1 MAKA
-PANGGIL tambahAktivitas
-
-JIKA TIDAK JIKA PILIHAN = 2 MAKA
-PANGGIL tampilkanSemua
-
-JIKA TIDAK JIKA PILIHAN = 3 MAKA
-PANGGIL urutkanDurasi
-
-JIKA TIDAK JIKA PILIHAN = 4 MAKA
-PANGGIL hitungRekap
-
-JIKA TIDAK JIKA PILIHAN = 5 MAKA
-PANGGIL mencariAktivitas
-
-JIKA TIDAK JIKA PILIHAN = 0 MAKA
-TAMPILKAN TERIMA KASIH
-
-SELAIN ITU = TAMPILKAN "PILIHAN TIDAK VALID"
-SAMPAI PILIHAN = 0
-
+  jumlahData = 0
+  idBerikutnya = 1
+  jumlahData = PANGGIL muatDatacontoh
+  idBerikutnya = jumlahData + 1
+  ULANGI
+    pilihan = PANGGIL tampilkanMenu
+    JIKA pilihan = 1 MAKA
+      JIKA jumlahData < 100 MAKA
+        simpan hasil inputAktivitas ke daftarAktivitas[jumlahData]
+        jumlahData = jumlahData + 1
+        idBerikutnya = idBerikutnya + 1
+      SELAIN ITU
+        TAMPILKAN "kapasitas data penuh"
+    JIKA TIDAK, pilihan = 2 MAKA
+      PANGGIL tampilkanSemua
+    JIKA TIDAK, pilihan = 3 MAKA
+      PANGGIL urutkanSelisih
+      PANGGIL tampilkanSemua
+    JIKA TIDAK, pilihan = 4 MAKA
+      PANGGIL hitungRekap
+    JIKA TIDAK, pilihan = 5 MAKA
+      PANGGIL cariAktivitas
+    JIKA TIDAK, pilihan = 0 MAKA
+      TAMPILKAN "program selesai"
+    SELAIN ITU
+      TAMPILKAN "pilihan tidak valid"
+  SAMPAI pilihan = 0
 SELESAI
+```
 
-### 3.2 urutkan Durasi (selection sort)
-urutkanDurasi (daftarAktivitas, jumlahData)
-DEKLARASI :
-i, j, dataTerbesar = integer
-temp = struct aktivitas 
+### 3.2 urutkanSelisih (selection sort)
 
-UNTUK i <- 0 sampai jumlahData -2 LAKUKAN
-   dataTerbesar <- i 
-    UNTUK j <- i+1 sampai jumlah data -1 LAKUKAN
-        JIKA hitungSelisih (daftarAktivitas [j]) > hitungSelisih (daftarAktivitas [dataTerbesar]) MAKA
-        dataTerbesar <- j 
-        AKHIR JIKA
-    AKHIR UNTUK
+```
+urutkanSelisih(daftarAktivitas, jumlahData)
+DEKLARASI:
+  i, j, dataTerbesar = integer
+  temp = variableAktivitas
 
-temp <- daftarAktivitas [dataTerbesar]
-    daftarAktivitas[dataTerbesar] <- daftarAktivitas[i]
-daftarAktivitas [i] <- temp
+UNTUK i <- 0 sampai jumlahData - 2 LAKUKAN
+  dataTerbesar <- i
+  UNTUK j <- i + 1 sampai jumlahData - 1 LAKUKAN
+    JIKA hitungSelisih(daftarAktivitas[j]) > hitungSelisih(daftarAktivitas[dataTerbesar]) MAKA
+      dataTerbesar <- j
+    AKHIR JIKA
+  AKHIR UNTUK
+  temp <- daftarAktivitas[dataTerbesar]
+  daftarAktivitas[dataTerbesar] <- daftarAktivitas[i]
+  daftarAktivitas[i] <- temp
 AKHIR UNTUK
+```
 
-### 3.3 mencari aktivitas
+### 3.3 cariAktivitas (linear search)
 
-mencariAktivitas (daftarAktivitas, jumlahData)
-DEKLARASI
-i = int
+```
+cariAktivitas(daftarAktivitas, jumlahData)
+DEKLARASI:
+  i = integer
+  kataKunci, namaKecil = teks
 
-
-
-baca namaDicari
+JIKA jumlahData = 0 MAKA
+  TAMPILKAN "belum ada data"
+  keluar dari fungsi
+BACA kataKunci
+ubah kataKunci ke huruf kecil (PANGGIL hurufKecil)
 ditemukan = 0
-untuk i dari 0 sampai jumlahData - 1
-jika nama aktivitas[i] sama dengan namaDicari maka
-tampilkan Aktivitas[i]
-ditemukan = 1
-jika ditemukan = 0 maka
-tampilkan "aktivitas tidak ditemukan"
+UNTUK i <- 0 sampai jumlahData - 1 LAKUKAN
+  salin nama daftarAktivitas[i] ke namaKecil
+  ubah namaKecil ke huruf kecil (PANGGIL hurufKecil)
+  JIKA namaKecil mengandung kataKunci MAKA
+    TAMPILKAN daftarAktivitas[i]
+    ditemukan = 1
+  AKHIR JIKA
+AKHIR UNTUK
+JIKA ditemukan = 0 MAKA
+  TAMPILKAN "aktivitas tidak ditemukan"
+```
+
+Pencarian tidak berhenti di temuan pertama, karena tujuannya melihat semua riwayat satu aktivitas. Nama aslinya tidak diubah. Yang diubah ke huruf kecil hanya salinannya.
+
+## 4. Kendala dan perbaikan
+
+Pada awalnya, fungsi `urutkanSelisih` tidak mencetak apa pun dan data tidak berubah urutannya. Penyebabnya perulangan dalam memakai syarat `j <= i-1`, sehingga untuk `i = 0` perulangan tidak pernah berjalan satu kali pun. Saya menemukannya dengan menelusuri nilai `i` dan `j` pada tabel uji. Perbaikannya mengganti syarat menjadi `j <= jumlah - 1`, sesuai pseudocode.
+
+Sebelum: `for(int j = i+1; j <= i-1; j++)`
+Sesudah: `for(int j = i+1; j <= jumlah -1; j++)`

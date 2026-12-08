@@ -2,39 +2,21 @@
 
 | No | Skenario / input | Hasil diharapkan | Hasil aktual | Status | Catatan |
 |---|---|---|---|---|---|
-| 1 | Menu: ketik `0` | Program selesai | Tercetak "program selesai." | Berhasil | |
-| 2 | Menu: ketik `3` | Pesan "belum dibuat" | Tercetak "belum dibuat" | Berhasil | Fitur 3 memang belum dibuat saat uji |
-| 3 | Menu: ketik `9` (percobaan 1) | Pesan "pilihan tidak valid" | Tercetak "belum dibuat" | Gagal | Pilihan 9 dan fitur belum jadi masuk cabang `else` yang sama. Diperbaiki dengan menambah `else if` untuk pilihan 2-5 |
-| 4 | Menu: ketik `9` (setelah perbaikan) | Pesan "pilihan tidak valid" | Tercetak, tapi menempel di garis menu | Berhasil sebagian | Tidak ada `\n` di akhir pesan. Diperbaiki, lalu rapi |
-| 5 | Pilihan 2 saat data kosong | "Belum ada data" | (belum diuji) | | |
-| 6 | Tambah data lalu tampilkan | Data tampil, selisih benar | (belum diuji) | | |
-| 7 | Cari nama yang ada | Data ditemukan | (belum diuji) | | |
-| 8 | Cari nama yang tidak ada | Pesan tidak ditemukan | (belum diuji) | | |
-| 9 | Urutkan data yang acak | Urut dari selisih terbesar | (belum diuji) | | |
-| 10 | Input validasi (durasi negatif, jam 30) | Ditolak | (belum diuji) | | |
-
-
-# Pengujian: Deteksi Kebocoran Waktu
-
-| No | Skenario / input | Hasil diharapkan | Hasil aktual | Status | Catatan |
-|---|---|---|---|---|---|
-| 1 | Menu: ketik `0` | Program selesai | Tercetak "program selesai." | Berhasil | |
-| 2 | Menu: ketik `3` | Pesan "belum dibuat" | Tercetak "belum dibuat" | Berhasil | Fitur 3 memang belum dibuat saat uji |
-| 3 | Menu: ketik `9` (percobaan 1) | "Pilihan tidak valid" | Tercetak "belum dibuat" | Gagal | Pilihan 9 dan fitur belum jadi masuk cabang `else` yang sama. Diperbaiki dengan menambah `else if` untuk pilihan 3-5 |
-| 4 | Menu: ketik `9` (percobaan 2) | Pesan tampil di barisnya sendiri | Pesan menempel di garis menu | Gagal sebagian | Tidak ada `\n` di akhir pesan. Diperbaiki |
-| 5 | Menu: ketik `9` (percobaan 3) | "Pilihan tidak valid" | Tercetak "tampilan tidak valid" | Gagal | Teks pesan salah. Diperbaiki, hasil uji ulang belum dicatat |
-| 6 | Pilihan 2 saat data kosong | Pesan "Belum ada data" | Tercetak "belum ada data" | Berhasil | |
-| 7 | Tambah aktivitas dengan nama berspasi ("scroll tiktok") | Nama tersimpan utuh | Nama tampil utuh | Berhasil | Memakai `fgets`, bukan `scanf("%s")` |
-| 8 | Tambah 2 data, lalu pilihan 2 | Dua data tampil, tiap data satu baris | Dua data tampil, tapi menempel dalam satu baris | Berhasil sebagian | `\n` di perulangan belum ada. Diperbaiki, hasil uji ulang belum dicatat |
-| 9 | Input tanggal "11" (bukan format DD-MM-YYYY) | Ditolak | Diterima | Gagal | Validasi tanggal belum dibuat |
-| 10 | Kapasitas penuh (100 data) | Pesan "kapasitas data penuh" | | | Belum diuji |
-| 11 | Menu: ketik huruf `a` | Ditolak, program tidak macet | | | Belum diuji, nilai kembalian `scanf` belum dicek |
-| 12 | Selisih: rencana 30, aktual 180 | +150 | | | Belum ditampilkan di tabel |
-| 13 | Selisih: rencana 60, aktual 40 | -20 | | | Belum ditampilkan di tabel |
-| 14 | Cari nama yang ada | Data ditemukan | | | Fitur belum dibuat |
-| 15 | Cari nama yang tidak ada | "Tidak ditemukan" | | | Fitur belum dibuat |
-| 16 | Urutkan data yang acak | Urut dari selisih terbesar | | | Fitur belum dibuat |
-| 17 | Input durasi negatif / jam 30 | Ditolak | | | Validasi belum dibuat |
-
-
-saat menginput bulan 21 satu komputer msaih menjalankan yang dimana program salah
+| 1 | Menu: ketik `0` | Program selesai | "program selesai." | Berhasil | |
+| 2 | Pilihan 2 saat data kosong (sebelum data contoh dimuat otomatis) | "belum ada data" | Tercetak | Berhasil | Setelah `muatDatacontoh` ditambahkan, kasus ini tidak bisa diulang |
+| 3 | Menu: ketik `9` | "Pilihan tidak valid" | Awalnya "belum dibuat", lalu pesan menempel di garis menu, lalu teks salah. Setelah tiga perbaikan tampil benar | Berhasil (setelah perbaikan) | Cabang `else` tercampur, `\n` hilang, teks pesan salah |
+| 4 | Menu: ketik huruf `abc` | Ditolak, menu muncul lagi | Awalnya pencarian terbuka lagi karena `pilihan` memakai nilai lama. Setelah nilai kembalian `scanf` dicek, ditolak | Berhasil (setelah perbaikan) | Gagal pada percobaan pertama |
+| 5 | Tambah data dengan nama berspasi ("scroll youtube") | Nama tersimpan utuh | Tersimpan utuh | Berhasil | Memakai `fgets`, bukan `scanf("%s")` |
+| 6 | Pilihan 3, lalu lihat selisih | Urut dari terbesar | 120, 120, 25, -30, -40 | Berhasil | Id ikut berpindah bersama datanya |
+| 7 | Cari `Youtube` | Ditemukan | Ditemukan [ID: 1] | Berhasil | |
+| 8 | Cari `youtube` (huruf kecil) | Ditemukan | Awalnya "tidak ditemukan". Setelah salinan nama diubah ke huruf kecil, ditemukan | Berhasil (setelah perbaikan) | `strstr` membedakan huruf besar dan kecil |
+| 9 | Cari `xyz` | "Aktivitas tidak ditemukan." | Tercetak | Berhasil | |
+| 10 | Pilihan 4 (rekap) | Rencana 285, aktual 480, bocor 195, status Bocor parah | Sesuai | Berhasil | |
+| 11 | Kategori `0` | Ditolak | Awalnya diterima. Setelah batas bawah diperbaiki, ditolak | Berhasil (setelah perbaikan) | Batas bawah salah |
+| 12 | Kategori `9` lalu `2` | `9` ditolak, `2` diterima | Sesuai | Berhasil | |
+| 13 | Jam mulai `24` lalu `10` | `24` ditolak, `10` diterima | Awalnya pesan tampil tapi data tetap diterima. Setelah diperbaiki, sesuai | Berhasil (setelah perbaikan) | Syarat `if` dan `while` berbeda |
+| 14 | Durasi rencana dan aktual `-5` lalu nilai valid | `-5` ditolak | Sesuai | Berhasil | |
+| 15 | Input tanggal "11" atau bulan 21 | Ditolak | Diterima | Gagal | Validasi tanggal belum dibuat. Ini keterbatasan program |
+| 16 | Status Waspada dan Aman pada rekap | Status sesuai batas | | Belum diuji | |
+| 17 | Kapasitas penuh (100 data) | Pesan "kapasitas data penuh" | | Belum diuji | |
+| 18 | Durasi `1441` | Ditolak | | Belum diuji | |
