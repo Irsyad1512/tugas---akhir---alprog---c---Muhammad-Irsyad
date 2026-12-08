@@ -21,7 +21,7 @@ int tampilkanMenu(){
     printf("=========================================================\n");
     printf(" 1. Tambah Aktivitas\n");
     printf(" 2. Tampilkan Semua Aktivitas\n");  
-    printf(" 3. Urutkan Durasi Bocor\n");
+    printf(" 3. Urutkan Waktu Terbuang \n");
     printf(" 4. Hitung Rekap Aktivitas & Status Harian\n");
     printf(" 5. Cari Aktivitas\n");
     printf(" 0. Keluar\n");
@@ -138,11 +138,21 @@ void tampilkanSemua (variableAktivitas daftar[], int jumlah){
     if(jumlah == 0){
         printf("belum ada data\n");
     }
+    printf("----------------------------------------------------------\n");
         for(int i = 0; i < jumlah; i++){
             printf("data ke: %d\n",daftar[i].id);
             printf("aktivitas : %s\n",daftar[i].namaAktivitas);
-            printf("selisih kebocoran : %d\n",hitungSelisih(daftar[i]));
+        
+    int selisih = hitungSelisih(daftar[i]);
+            if(selisih > 0){
+                printf("Status Waktu   : Terbuang %d menit\n", selisih);
+            }else if(selisih < 0){
+                printf("Status Waktu   : Hemat %d menit\n", -selisih);
+            }else{
+                printf("Status Waktu   : Tepat waktu (0 menit)\n");
+            }
         }   
+    printf("----------------------------------------------------------\n");
 }
 
 void urutkanSelisih(variableAktivitas daftar[], int jumlah){
@@ -173,16 +183,27 @@ void hitungRekap(variableAktivitas daftar[] , int jumlah){
         totalAktual += daftar[i].durasiSebenarnya;
         totalBocor += hitungSelisih(daftar[i]);
      }
-        printf("Rencana Kamu:%d\ndurasi sebenarnya:%d\ntotal bocor:%d\n",totalRencana,totalAktual,totalBocor);
+     
+         printf("\n----------------------------------------------------------\n");
+    printf("                   REKAP AKTIVITAS HARIAN               \n");
+    printf("-------------------------------------------------------------------\n");
+    printf("Total Rencana        : %d menit\n", totalRencana);
+    printf("Durasi Sebenarnya    : %d menit\n", totalAktual);
+    printf("Total waktu terbuang : %d menit\n", totalBocor);
+    printf("---------------------------------------------------------------\n");
     
         if(totalBocor <= 60){
-            printf("Status : aman\n");
+            printf("Status           : aman\n");
         }else if(totalBocor <= 180){
-            printf("waspada kesehatan\n");
+            printf("Status           : waspada kesehatan\n");
         }else{
-            printf("Bocor parah, lebih dari acuan 3 jam\n");
+            printf("Status           : Waktu Terbuang parah, lebih dari acuan 3 jam\n");
         }
-    }
+
+         printf("------------------------------------------------------------\n\n");
+            }
+    
+
 void hurufKecil(char teks[]){
     for(int i = 0; teks[i] != '\0'; i++){
         teks[i] = tolower(teks[i]);
@@ -201,6 +222,10 @@ void cariAktivitas(variableAktivitas daftar[], int jumlah) {
     kataKunci[strcspn(kataKunci, "\n")] = '\0';
     hurufKecil(kataKunci);
 
+     printf("\n----------------------------------------------------------\n");
+    printf("                     HASIL PENCARIAN                      \n");
+    printf("----------------------------------------------------------\n");
+
     int ditemukan = 0;
     for (int i = 0; i < jumlah; i++) {
         char namaKecil[50];
@@ -208,15 +233,31 @@ void cariAktivitas(variableAktivitas daftar[], int jumlah) {
             hurufKecil(namaKecil);
 
         if (strstr(namaKecil, kataKunci) != NULL) {
-            printf("Ditemukan [ID: %d]: %s\n(Selisih bocor: %d menit)\n", 
-                   daftar[i].id, daftar[i].namaAktivitas, hitungSelisih(daftar[i]));
-            ditemukan = 1;
-        }
-    }
+            if(ditemukan == 1){
+                printf("\n");
+            }
+            
 
-    if (!ditemukan) {
-        printf("Aktivitas tidak ditemukan.\n");
+            printf("ID Aktivitas      : %d\n", daftar[i].id);
+            printf("Nama Aktivitas    : %s\n", daftar[i].namaAktivitas);
+            printf("Tanggal & Jam     : %s (Pukul %02d:00)\n", daftar[i].tanggal, daftar[i].jamMulai);
+            int selisih = hitungSelisih(daftar[i]);
+            if(selisih > 0){
+                printf("Status Waktu   : Terbuang %d menit\n", selisih);
+        }else if(selisih < 0){
+                printf("Status Waktu   : Hemat %d menit\n", -selisih);
+             }else{
+                 printf("Status Waktu   : Tepat waktu (0 menit)\n");
+             
+          }
+           ditemukan = 1; 
     }
+}
+    if (!ditemukan ) {
+        printf("Aktivitas dengan kata kunci \"%s\" tidak ditemukan.\n", kataKunci);
+    }
+    printf("----------------------------------------------------------\n\n");
+   
 }
 int main(){
     variableAktivitas  daftarAktivitas[100];
@@ -251,7 +292,7 @@ int main(){
              }else if(pilihan == 5){
                 cariAktivitas(daftarAktivitas, jumlahData);
              }else{
-                printf("pilihan tidak valid\n"); 
+                printf("\npilihan tidak valid\n"); 
              }
         }while(pilihan != 0);
 
