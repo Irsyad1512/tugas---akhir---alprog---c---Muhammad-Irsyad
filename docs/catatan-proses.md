@@ -77,6 +77,7 @@
 
 ### 8 Desember 2026
 **Pekerjaan:** memperbaiki validasi menu, menambah status di rekap, menambah validasi kategori, jam mulai, dan durasi, mengganti nama `Test.c` menjadi `main.c`, serta menjalankan pengujian.
+**perubahan**Tampilan: selisih positif diberi label Terbuang, negatif Hemat. Nilai selisih tetap dihitung apa adanya    
 
 **Kendala/keputusan:**
 - Mengetik huruf di menu sempat membuat pencarian terbuka lagi karena nilai `pilihan` lama terpakai. Saya mengecek nilai kembalian `scanf`.

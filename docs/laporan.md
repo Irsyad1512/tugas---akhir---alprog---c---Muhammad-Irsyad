@@ -73,13 +73,13 @@ Pengecekan kapasitas array dilakukan di `main` sebelum `inputAktivitas` dipanggi
 
 ## 6. Alasan memilih algoritma
 
-**Selection sort.** saya menggunakan selection sort karena saya hanya memakai sedikit data dan juga logika dasar yang mudah di pahami
+**Selection sort.** saya menggunakan selection sort karena saya hanya memakai sedikit data dan juga logika dasar yang mudah dipahami
 
 **Linear search.** karena program saya tidak perlu mengurutkan data terlebih dahulu. Pencarian dilakukan berdasarkan kata kunci yang cocok dengan sebagian nama, bukan kunci yang sama persis, dan data tidak terurut berdasarkan nama, sehingga binary search tidak cocok. Tujuannya melihat seluruh riwayat satu aktivitas, jadi perulangan tidak berhenti pada temuan pertama. Kelemahannya, waktunya sebanding dengan jumlah data, tetapi dengan maksimal 100 data hal itu tidak terasa.
 
 ## 7. Pengujian
 
-Pengujian mencakup lebih dari enam kasus: alur normal, data kosong, pencarian ditemukan dan tidak ditemukan, pengurutan dari data tidak teratur, serta validasi menu, kategori, jam mulai, dan durasi. Beberapa kasus awalnya gagal lalu diperbaiki: pilihan 9 yang bercampur dengan "belum dibuat", input huruf di menu, pencarian yang membedakan huruf besar dan kecil, validasi kategori 0, dan validasi jam mulai. Kasus yang masih gagal adalah validasi tanggal, dan label pada hasil pencarian. Kasus kapasitas penuh belum diuji langsung. Tabel lengkap ada di `docs/pengujian.md`.
+Pengujian mencakup lebih dari enam kasus: alur normal, data kosong, pencarian ditemukan dan tidak ditemukan, pengurutan dari data tidak teratur, serta validasi menu, kategori, jam mulai, dan durasi. Beberapa kasus awalnya gagal lalu diperbaiki: pilihan 9 yang bercampur dengan "belum dibuat", input huruf di menu, pencarian yang membedakan huruf besar dan kecil, validasi kategori 0, dan validasi jam mulai. Kasus yang masih gagal adalah validasi tanggal dan judul rekap yang masih menyebut 'harian'.
 
 ## 8. Keterbatasan
 

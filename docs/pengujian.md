@@ -19,6 +19,6 @@
 | 15 | Input tanggal "11" atau bulan 21 | Ditolak | Diterima | Gagal | Validasi tanggal belum dibuat. Ini keterbatasan program |
 | 16 | Status Waspada dan Aman pada rekap | sesuai | | Berhasil | |
 | 17 | Kapasitas penuh (100 data) | Pesan "kapasitas data penuh" | | Belum diuji | |
-| 18 | Durasi `1441` | mencoba memasukan waktu yang tidak valid | | berhasil | |
-| 19 | Cari `youtube`, hasil bernilai positif  | Label sesuai arti angka | Tertulis "Status waktu : terbuang/hemat 30 menit" | Berhasil | Label membedakan hemat dan terbuang |
+| 18 | Durasi rencana 1441 lalu 1440 | 1441 ditolak, 1440 diterima | Sesuai | Berhasil | |
+| 19 | Cari youtube, hasil negatif (data hemat) | Label sesuai arti angka | Awalnya "Waktu terbuang : -30 menit". Setelah diperbaiki: "Status Waktu : Hemat 30 menit" | Berhasil (setelah perbaikan) | Label awalnya tidak membedakan hemat dan terbuang |
 | 20 | Judul rekap | Sesuai isi | Judul menyebut "Harian", padahal total seluruh data | Gagal sebagian | Ditulis sebagai keterbatasan |

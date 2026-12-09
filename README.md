@@ -18,8 +18,8 @@
 | Fungsi lain | `tampilkanMenu`, `muatDatacontoh`, `inputAktivitas`, `hitungSelisih`, `tampilkanSemua`, `hitungRekap`, `hurufKecil` |
 
 ## Cara menjalankan
-- Lingkungan: (tulis sistem operasi dan compilernya, misalnya Windows, GCC 6.3.0 MinGW)
-- Kompilasi: `gcc -Wall -Wextra -std=c11 src/main.c -o main.exe`
+- Lingkungan: ( Windows, GCC 6.3.0 MinGW)
+- Kompilasi: ` gcc -Wall -Wextra -std=c11 main.c -o main.exe; if ($?) { .\main.exe }`
 - Jalankan: `.\main.exe`
 - Contoh penggunaan: pengguna memerintahkan sistem untuk melakukan apa dengan mengetikan angka 1 - 5 di menu 
 
@@ -32,10 +32,10 @@
 - [Penggunaan AI](docs/penggunaan-ai.md)
 
 ## Video presentasi
-Link youtube presentasi = (https://youtu.be/1CErZXK3pqk)
+[Link youtube presentasi](https://youtu.be/1CErZXK3pqk)
 
 ## Keterbatasan
-Rekap keseluruhan data buka perhari
+Rekap keseluruhan data bukan perhari
 Tanggal tidak divalidasi 
 Mengetik huruf di isian angka (kategori, jam, durasi) membuat program berputar tanpa henti.
 Data tidak tersimpan ke file, hilang saat program ditutup.
