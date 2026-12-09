@@ -2,7 +2,7 @@
 
 # Deteksi Kebocoran Waktu
 
-# **Nama / Kelas:** Muhammad Irsyad / MKB 1.A
+## **Nama / Kelas:** Muhammad Irsyad / MKB 1.A
 
 ## 1. Konteks dan pengguna
 
@@ -36,9 +36,9 @@ Pencatatan dilakukan manual sehingga hasilnya bergantung pada kejujuran saya saa
 
 ## 6. Rencana data
 
-Array of struct `Aktivitas` berkapasitas 100 data dengan atribut: id, namaAktivitas, tanggal, kategori, durasiRencana (menit), durasiSebenarnya (menit), jamMulai (0-23). Disediakan 5-8 data contoh anonim. Validasi: durasi tidak negatif dan tidak lebih dari 1440, jam 0-23, kapasitas penuh, data kosong, dan pilihan menu salah.
+Array of struct `Aktivitas` berkapasitas 100 data dengan atribut: id, namaAktivitas, tanggal, kategori, durasiRencana (menit), durasiSebenarnya (menit), jamMulai (0-23). Disediakan 5-6 data contoh anonim (Terbuang 120, 120, 25, lalu Hemat 30, 30, 40) . Validasi: durasi tidak negatif dan tidak lebih dari 1440, jam 0-23, kapasitas penuh, data kosong, dan pilihan menu salah.
 
 ## 7. Rencana sorting dan searching
 
-- **Sorting:** selection sort berdasarkan selisih (durasiSebenarnya dikurangi durasiRencana) dari terbesar, agar "pencuri waktu" terbesar tampil paling atas. Dipilih karena data sedikit dan algoritmanya mudah dijelaskan.
+- **Sorting:** selection sort berdasarkan selisih (durasiSebenarnya dikurangi durasiRencana) dari terbesar, agar "pencuri waktu" terbesar tampil paling atas. Dipilih karena data sedikit dan algoritmanya mudah dijelask   an.
 - **Searching:** linear search berdasarkan nama aktivitas, untuk melihat riwayat kebocoran satu aktivitas. saya memilih linear search karena data tidak perlu diurutkan terlebih dahulu.

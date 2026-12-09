@@ -8,25 +8,27 @@ Saya memilih program yang cukup kompleks untuk menguji diri sendiri, padahal das
 
 Bagian yang paling saya pahami adalah struct, perulangan, selection sort, dan menu. Bagian yang masih saya pelajari adalah `strstr` dan pengelolaan input teks. Saya juga masih kesulitan karena variabel yang begitu banyak dan belum sepenuhnya paham cara memakainya.
 
-## Tiga interaksi paling berpengaruh
+Saya juga menggunakan AI untuk mengembangkan kalimat dalam dokumen. Saya menulis kalimat hanya sepotong-sepotong sesuai progres yang saya jalankan, lalu AI membantu menyusunnya menjadi kalimat yang lebih lengkap, dan saya menyalinnya ke dokumen. Hal ini berlaku untuk sebagian isi usulan masalah, rancangan, catatan proses, dan pengujian.
 
-### 1. Menyusun usulan masalah
-- **Permintaan:** membantu mengubah masalah "lupa waktu saat bermain HP" menjadi usulan satu halaman.
-- **Keluaran:** draf usulan yang disusun AI, termasuk atribut `durasiRencana` dan `durasiAktual`.
-- **Diterima / diubah / ditolak:** saya mengubah kalimat dengan pengalaman sendiri, memperbaiki ejaan, menghapus klaim "kebanyakan mahasiswa" karena belum saya konfirmasi, serta menambahkan atribut `tanggal`.
-- **Cara memeriksa:** mencocokkan isinya dengan lima unsur analisis di PDF tugas.
+## Tiga Interaksi Paling Berpengaruh
 
-### 2. Belajar selection sort dan linear search
-- **Permintaan:** menjelaskan selection sort dan linear search, lalu membimbing saya menulis pseudocode.
-- **Keluaran:** penjelasan, contoh pada kasus lain (toko kue), dan latihan menelusuri `[40, 90, 10, 70]`.
-- **Diterima / diubah / ditolak:** pseudocode saya tulis sendiri dan diperbaiki lewat petunjuk (variabel `i`, `j`, `dataTerbesar`, pertukaran dengan `temp`). Contoh AI tidak saya salin mentah.
-- **Cara memeriksa:** tabel uji per putaran sampai hasil `90 70 40 10`, lalu uji di program dengan lima data contoh.
+### 1. Menyusun Usulan Masalah
+- **Yang ditanyakan:** Minta bantuan merapikan ide awal soal "sering lupa waktu saat main HP" menjadi proposal singkat satu halaman.
+- **Hasil dari AI:** Draf proposal awal beserta saran atribut data seperti `durasiRencana` dan `durasiAktual`.
+- **Revisi saya:** Saya tulis ulang kalimatnya memakai bahasa dan pengalaman sendiri, memperbaiki *typo*, menghapus klaim "kebanyakan mahasiswa" karena belum ada datanya, serta menambahkan atribut `tanggal`.
+- **Cara cek:** Mencocokkan ulang isi proposal dengan 5 poin ketentuan yang ada di PDF tugas.
 
-### 3. Mencari dan memperbaiki kesalahan kode
-- **Permintaan:** membaca pesan error dan menunjukkan letak kesalahan.
-- **Keluaran:** penunjukan bug, misalnya perulangan dalam yang tidak pernah berjalan (`j <= i-1`), `scanf("%d\n")` yang membuat program menunggu, `=` yang tertukar dengan `==`, dan pencarian yang membedakan huruf besar dan kecil.
-- **Diterima / diubah / ditolak:** saya menulis perbaikannya sendiri. Fungsi `hurufKecil` berawal dari contoh `hurufBesar` dari AI yang saya ubah.
-- **Cara memeriksa:** mengompilasi ulang dan menjalankan uji sebelum dan sesudah perbaikan.
+### 2. Memahami Selection Sort dan Linear Search
+- **Yang ditanyakan:** Minta penjelasan konsep *selection sort* dan *linear search*, lalu dipandu menyusun *pseudocode*-nya.
+- **Hasil dari AI:** Penjelasan alur algoritma memakai analogi lain (studi kasus toko kue) dan latihan menelusuri urutan angka `[40, 90, 10, 70]`.
+- **Revisi saya:** Saya tidak menyalin contoh dari AI, melainkan menulis *pseudocode* sendiri lalu menyesuaikannya dengan variabel di program saya (`i`, `j`, `dataTerbesar`, dan `temp`).
+- **Cara cek:** Membuat tabel simulasi per putaran hingga hasilnya urut (`90 70 40 10`), lalu mengujinya langsung menggunakan 5 data contoh di program.
+
+### 3. Melacak dan Memperbaiki Bug Kode
+- **Yang ditanyakan:** Membantu membaca pesan *error* dan mencari penyebab logika program yang tidak berjalan sesuai harapan.
+- **Hasil dari AI:** Penjelasan letak *bug*, seperti batas perulangan dalam yang salah (`j <= i-1`), penggunaan `scanf("%d\n")` yang membuat input tersangkut, tanda `=` yang tertukar dengan `==`, serta pencarian yang masih *case-sensitive*.
+- **Revisi saya:** Saya memperbaiki kodenya sendiri baris demi baris. Khusus fungsi `hurufKecil`, saya memodifikasinya dari referensi fungsi `hurufBesar` yang diberikan AI.
+- **Cara cek:** Melakukan *compile* ulang dan membandingkan hasil *output* program sebelum dan sesudah kode diperbaiki.
 
 ## Bantuan dari sumber lain
 

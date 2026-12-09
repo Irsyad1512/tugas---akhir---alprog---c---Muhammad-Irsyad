@@ -17,6 +17,8 @@
 | 13 | Jam mulai `24` lalu `10` | `24` ditolak, `10` diterima | Awalnya pesan tampil tapi data tetap diterima. Setelah diperbaiki, sesuai | Berhasil (setelah perbaikan) | Syarat `if` dan `while` berbeda |
 | 14 | Durasi rencana dan aktual `-5` lalu nilai valid | `-5` ditolak | Sesuai | Berhasil | |
 | 15 | Input tanggal "11" atau bulan 21 | Ditolak | Diterima | Gagal | Validasi tanggal belum dibuat. Ini keterbatasan program |
-| 16 | Status Waspada dan Aman pada rekap | Status sesuai batas | | Belum diuji | |
+| 16 | Status Waspada dan Aman pada rekap | sesuai | | Berhasil | |
 | 17 | Kapasitas penuh (100 data) | Pesan "kapasitas data penuh" | | Belum diuji | |
-| 18 | Durasi `1441` | Ditolak | | Belum diuji | |
+| 18 | Durasi `1441` | mencoba memasukan waktu yang tidak valid | | berhasil | |
+| 19 | Cari `youtube`, hasil bernilai positif  | Label sesuai arti angka | Tertulis "Status waktu : terbuang/hemat 30 menit" | Berhasil | Label membedakan hemat dan terbuang |
+| 20 | Judul rekap | Sesuai isi | Judul menyebut "Harian", padahal total seluruh data | Gagal sebagian | Ditulis sebagai keterbatasan |
