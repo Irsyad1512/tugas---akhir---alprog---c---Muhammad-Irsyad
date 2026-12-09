@@ -21,7 +21,7 @@ Saya juga menggunakan AI untuk mengembangkan kalimat dalam dokumen. Saya menulis
 ### 2. Memahami Selection Sort dan Linear Search
 - **Yang ditanyakan:** Minta penjelasan konsep *selection sort* dan *linear search*, lalu dipandu menyusun *pseudocode*-nya awalnya saya menulis *pseudocode* sendiri lalu saya meminta bantuan ai untuk memvalidasi benar atau salah
 - **Hasil dari AI:** Penjelasan alur algoritma memakai analogi lain (studi kasus toko kue) dan latihan menelusuri urutan angka `[40, 90, 10, 70]`.
-- **Revisi saya:** Saya tidak menyalin contoh dari AI, melainkan menulis *pseudocode* sendiri lalu menyesuaikannya dengan variabel di program saya (`i`, `j`, `dataTerbesar`, dan `temp`).
+- **Revisi saya:** Pseudocode awal saya tulis sendiri, diperbaiki lewat petunjuk, dan versi akhirnya dirapikan AI berdasarkan versi saya dan kode final. Saya menyesuaikannya dengan variabel di program saya (i, j, dataTerbesar, dan temp).
 - **Cara cek:** Membuat tabel simulasi per putaran hingga hasilnya urut (`90 70 40 10`), lalu mengujinya langsung menggunakan 5 data contoh di program.
 
 ### 3. Melacak dan Memperbaiki Bug Kode
