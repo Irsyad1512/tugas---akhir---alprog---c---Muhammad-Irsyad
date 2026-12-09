@@ -33,3 +33,7 @@ Saya juga menggunakan AI untuk mengembangkan kalimat dalam dokumen. Saya menulis
 ## Bantuan dari sumber lain
 
 Selain AI, saya mencari informasi dari video penjelasan di YouTube tentang selection sort dan linear search, serta membuka situs Petani Kode untuk belajar struct.
+ - Video YouTube tentang sorting: https://youtube.com/watch?v=CIl-qRH7-5I
+- Video YouTube tentang searching: https://youtube.com/watch?v=hJGfbxlVM3E
+- Video YouTube tentang array of struct: https://youtube.com/watch?v=nY0QK3CTRzI
+- Situs Petani Kode untuk belajar struct.
